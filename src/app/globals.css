@@ -4,13 +4,45 @@
 
 :root {
   color-scheme: light;
+  --page-background:
+    radial-gradient(60rem 40rem at 100% 0%, rgb(255 255 255 / 0.7), transparent 65%),
+    radial-gradient(45rem 45rem at 0% 75%, rgb(255 196 160 / 0.45), transparent 65%),
+    linear-gradient(165deg, #fffaf0 0%, #ffeedd 50%, #ffdcc6 100%);
 }
 
 :root.dark {
   color-scheme: dark;
+  --page-background:
+    radial-gradient(60rem 40rem at 100% 0%, rgb(120 72 48 / 0.35), transparent 65%),
+    radial-gradient(45rem 45rem at 0% 75%, rgb(150 80 50 / 0.25), transparent 65%),
+    linear-gradient(165deg, #1f1916 0%, #1a1412 50%, #261a15 100%);
 }
 
-body {
-  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui,
-    sans-serif;
+html {
+  background-color: #ffeedd;
+}
+
+html.dark {
+  background-color: #1a1412;
+}
+
+/* 스크롤해도 배경이 움직이지 않게 한다. iOS에서 불안정한 background-attachment: fixed 대신 쓴다. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--page-background);
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/70 bg-white/45 shadow-[inset_0_1px_0_rgb(255_255_255/0.7),0_8px_24px_-8px_rgb(154_88_50/0.18)] backdrop-blur-xl backdrop-saturate-150;
+    @apply dark:border-white/10 dark:bg-white/[0.07] dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_8px_24px_-8px_rgb(0_0_0/0.5)];
+  }
+
+  .glass-interactive {
+    @apply transition duration-300 ease-out hover:bg-white/65 dark:hover:bg-white/[0.11];
+    @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-800 dark:focus-visible:outline-orange-200;
+  }
 }

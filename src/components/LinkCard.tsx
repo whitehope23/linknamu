@@ -18,7 +18,7 @@ export default function LinkCard({ link }: { link: LinkItem }) {
       onAuxClick={(event) => {
         if (event.button === 1) recordClick();
       }}
-      className="flex min-h-14 w-full items-center justify-center rounded-xl border border-neutral-300 bg-white px-5 py-4 text-center font-medium transition-colors hover:border-emerald-600 hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:border-neutral-700 dark:bg-neutral-900 dark:hover:border-emerald-500 dark:hover:bg-neutral-800"
+      className="glass glass-interactive flex min-h-16 w-full items-center justify-center rounded-3xl px-6 py-5 text-center font-semibold tracking-tight hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
       {link.title}
     </a>

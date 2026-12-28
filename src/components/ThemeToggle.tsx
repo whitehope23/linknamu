@@ -15,7 +15,7 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggleTheme}
       aria-label="밝은 화면 / 어두운 화면 전환"
-      className="flex h-11 w-11 items-center justify-center rounded-full border border-neutral-300 transition-colors hover:bg-neutral-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:border-neutral-700 dark:hover:bg-neutral-800"
+      className="glass glass-interactive flex h-11 w-11 items-center justify-center rounded-full text-stone-600 dark:text-stone-300"
     >
       <svg
         aria-hidden="true"
